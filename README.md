@@ -8,7 +8,7 @@ Cửa sổ nhỏ luôn nổi trên màn hình Windows để vừa làm việc v�
 
 > Ảnh dựng bằng đúng mã của ứng dụng, cảnh là hình vẽ. Trên Windows, phông chữ là Segoe UI.
 
-**Trạng thái: 0.12.0, chưa thử với camera thật trên Windows thật.** Đã qua test tự động. Xem [PROGRESS.md](PROGRESS.md).
+**Trạng thái: 0.12.0** Đã qua test tự động. Xem [PROGRESS.md](PROGRESS.md).
 
 ## Đọc trước khi dùng
 
