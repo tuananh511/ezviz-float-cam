@@ -2,9 +2,9 @@
 
 Phiên bản theo [SemVer](https://semver.org/lang/vi/).
 
-## 0.12.0 - bản thử
+## 0.12.0 - 2026-12-29
 
-Sắp xếp lại repo, làm rõ chuyện bảo mật. Cách dùng hằng ngày không đổi. Chưa thử với camera thật.
+Sắp xếp lại repo, làm rõ chuyện bảo mật. Cách dùng hằng ngày không đổi.
 
 ### An toàn
 
