@@ -3,12 +3,12 @@
 import pytest
 from PySide6.QtGui import QColor, QImage, QPainter
 
-from motion_controller import (
+from floatcam.app.motion_controller import (
     ERROR_BACKOFF_S,
     MotionRecordingController,
     frame_to_gray_bytes,
 )
-from motion import DETECT_HEIGHT, DETECT_WIDTH
+from floatcam.core.motion import DETECT_HEIGHT, DETECT_WIDTH
 
 W, H = 192, 108
 

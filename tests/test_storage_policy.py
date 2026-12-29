@@ -1,7 +1,7 @@
 """
 tests/test_storage_policy.py
 
-Focused unit tests for src/recording/storage.py (StoragePolicy,
+Focused unit tests for core/recording/storage.py (StoragePolicy,
 StorageDecision, StorageCheckResult, DiskStatError) and the Task 4
 extension to RecordingSession (recalculate_total_bytes) — Task 4 of the
 Player/Recorder migration.
@@ -21,7 +21,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from recording import (
+from floatcam.core.recording import (
     DEFAULT_LOW_FREE_BYTES,
     DEFAULT_MIN_FREE_BYTES,
     DiskStatError,
@@ -482,7 +482,7 @@ def test_storage_module_imports_no_pyside6_or_vlc():
     import ast
 
     storage_file = (
-        Path(__file__).resolve().parent.parent / "src" / "recording" / "storage.py"
+        Path(__file__).resolve().parent.parent / "src" / "floatcam" / "core" / "recording" / "storage.py"
     )
     tree = ast.parse(storage_file.read_text(encoding="utf-8"))
     imported_names = set()

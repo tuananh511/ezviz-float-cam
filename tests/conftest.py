@@ -1,7 +1,7 @@
 """
 tests/conftest.py
 
-Shared test infrastructure for characterization tests of src/recorder.py
+Shared test infrastructure for characterization tests of app/recorder.py
 (EmergencyRecorder).
 
 Responsibilities:

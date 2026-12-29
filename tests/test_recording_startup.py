@@ -1,7 +1,7 @@
 """
 tests/test_recording_startup.py
 
-Focused integration tests for src/recording/startup.py
+Focused integration tests for core/recording/startup.py
 (run_startup_recovery) — Task 9 of the Player/Recorder migration
 (startup recovery integration).
 
@@ -26,7 +26,7 @@ from pathlib import Path
 
 import pytest
 
-from recording import (
+from floatcam.core.recording import (
     RecordingMetadataStore,
     RecordingSegment,
     RecordingSession,
@@ -200,7 +200,7 @@ def test_startup_recovery_default_base_dir_resolution_does_not_touch_disk(tmp_pa
 def test_startup_module_source_has_no_pyside6_or_vlc_import_statements():
     import ast
 
-    import recording.startup as startup_module
+    import floatcam.core.recording.startup as startup_module
 
     source = open(startup_module.__file__, encoding="utf-8").read()
     tree = ast.parse(source)
@@ -277,16 +277,16 @@ sys.path.insert(0, {src_dir!r})
 
 # Precondition: none of these are loaded yet in this fresh interpreter.
 preexisting = sorted(
-    m for m in sys.modules if m == "recorder" or m == "vlc" or m.startswith("PySide6")
+    m for m in sys.modules if m == "floatcam.app.recorder" or m == "vlc" or m.startswith("PySide6")
 )
 
-from recording.startup import run_startup_recovery
+from floatcam.core.recording.startup import run_startup_recovery
 
 session_dir = Path({session_dir!r})
 report = run_startup_recovery(session_dir.parent)
 
 after = sorted(
-    m for m in sys.modules if m == "recorder" or m == "vlc" or m.startswith("PySide6")
+    m for m in sys.modules if m == "floatcam.app.recorder" or m == "vlc" or m.startswith("PySide6")
 )
 
 print(json.dumps({{
@@ -411,7 +411,7 @@ def test_run_startup_recovery_does_not_create_extra_files_in_base_dir(tmp_path):
 
 
 def test_run_startup_recovery_returns_the_existing_recovery_report_type(tmp_path):
-    from recording import RecoveryReport
+    from floatcam.core.recording import RecoveryReport
 
     report = run_startup_recovery(tmp_path)
     assert isinstance(report, RecoveryReport)

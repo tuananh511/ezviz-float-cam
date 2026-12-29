@@ -1,216 +1,87 @@
 # EzvizFloatCam
 
-> Cửa sổ nổi hiển thị luồng RTSP từ camera Ezviz trên Windows — kèm ghi hình thủ công, tự động ghi khi có chuyển động và tự dọn bản ghi cũ.
+Cửa sổ nhỏ luôn nổi trên màn hình Windows để vừa làm việc vừa trông camera Ezviz, tự ghi hình khi có chuyển động.
 
-[![Release](https://img.shields.io/github/v/release/tuananh511/ezviz-float-cam)](https://github.com/tuananh511/ezviz-float-cam/releases)
-[![License](https://img.shields.io/github/license/tuananh511/ezviz-float-cam)](LICENSE)
-![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-blue)
+*A small always-on-top Windows viewer for Ezviz cameras over RTSP, with manual and motion-triggered recording. Vietnamese UI, no account, no cloud.*
 
-## Giới thiệu
+![Cửa sổ nổi đang tự ghi khi có người đi qua](docs/images/tu-ghi.png)
 
-EzvizFloatCam kết nối tới camera Ezviz qua RTSP và hiển thị video trong một cửa sổ nhỏ, không viền, bo góc, hiệu ứng kính mờ (Acrylic), luôn nằm trên cùng các cửa sổ khác — để vừa làm việc vừa để mắt tới camera. App nằm ở khay hệ thống, có thể tự khởi động cùng Windows.
+> Ảnh dựng bằng đúng mã của ứng dụng, cảnh là hình vẽ. Trên Windows, phông chữ là Segoe UI.
 
-Ngoài xem trực tiếp, app còn có:
+**Trạng thái: 0.12.0, chưa thử với camera thật trên Windows thật.** Đã qua test tự động. Xem [PROGRESS.md](PROGRESS.md).
 
-- **Ghi hình thủ công** bằng nút REC ngay trên cửa sổ (luồng chất lượng cao, chia đoạn 5 phút).
-- **Tự động ghi khi có chuyển động**, hiện huy hiệu `AUTO REC` + viền cam trên hình, chạy độc lập với nút REC.
-- **Tự xoá bản ghi tự động cũ** khi thư mục ghi hình vượt ngưỡng dung lượng; ghi thủ công không bao giờ bị tự xoá.
-- **Khôi phục phiên ghi dở dang** sau khi app/máy bị tắt đột ngột.
+## Đọc trước khi dùng
 
-## Tính năng
+Đây là công cụ cá nhân, viết phần lớn bằng AI, chia sẻ miễn phí và **không bảo hành**.
 
-**Xem trực tiếp**
+- Hình đi **thẳng từ camera về máy bạn** trong mạng nhà. Ứng dụng không có máy chủ, không gửi gì ra Internet.
+- Mật khẩu camera được mã hoá bằng Windows rồi cất trên máy bạn.
+- **Hình đi trong mạng nhà không được mã hoá.** Camera Ezviz phát RTSP như vậy, ứng dụng không sửa được. Ai đã vào được Wi-Fi nhà bạn thì có cách xem trộm.
+- Bật RTSP là mở thêm một cửa vào camera. Không dùng ứng dụng nữa thì tắt RTSP đi.
 
-- Hiển thị stream RTSP, cửa sổ bo góc – kính mờ – luôn nổi, kéo-thả, resize bằng góc dưới-phải (giữ đúng tỉ lệ video).
-- Tự kết nối lại khi mất tín hiệu (màn nhiễu "ĐANG KẾT NỐI LẠI" / "MẤT TÍN HIỆU"), tự khôi phục khi có tín hiệu.
-- Giao diện gọn như trình phát video hiện đại: các nút (REC, tắt tiếng, thông tin, tay cầm resize) **chỉ hiện khi rê chuột vào cửa sổ** và mờ dần khi chuột rời đi, để lại hình sạch. Thông tin trạng thái (chấm kết nối, `REC`, `AUTO REC`) luôn hiện.
-- Tắt tiếng (mute) ngay từ icon trên cửa sổ.
-- Icon khay hệ thống: ẩn/hiện cửa sổ, bật/tắt stream, bật/tắt ghi tự động, mở Cài đặt, thoát.
-- Hộp **Cài đặt** chia 3 tab (Kết nối / Ghi hình / Chuyển động), dùng công tắc gạt và thanh chọn kiểu Apple, có nút "Kiểm tra kết nối" trước khi lưu và thanh hiển thị mức dùng dung lượng.
-- Tuỳ chọn khởi động cùng Windows (registry HKCU, không cần quyền admin).
+**Lộ mật khẩu Wi-Fi có phải là lộ camera không, và từng trường hợp xấu: [SECURITY.md](SECURITY.md).** Đọc trước khi bật RTSP.
 
-**Ghi hình**
+## Có gì
 
-- Ghi thủ công (REC): luồng `main`, mỗi đoạn tối đa 5 phút, lưu `.mkv`.
-- Ghi tự động theo chuyển động: độ nhạy 3 mức, thời gian ghi thêm sau chuyển động cuối, có thể giới hạn vùng theo dõi (ROI).
-- Kiểm tra dung lượng ổ đĩa trước mỗi đoạn: dưới 1 GiB trống thì từ chối ghi (an toàn cho ổ hệ thống).
-- Tự xoá bản ghi tự động cũ nhất khi thư mục ghi hình vượt ngưỡng (mặc định 20 GB).
-- Mỗi lần ghi có thư mục tên theo ngày giờ và file `thong-tin.txt` tiếng Việt để xem nhanh.
-
-## Tải về và dùng ngay
-
-1. Cài [VLC media player](https://www.videolan.org/vlc/) bản desktop (app dùng `libvlc.dll` của VLC).
-2. Vào trang [Releases](https://github.com/tuananh511/ezviz-float-cam/releases), tải `EzvizFloatCam.exe` của bản mới nhất, để vào một thư mục bất kỳ rồi chạy. Không cần cài Python.
-3. Click phải icon ở khay hệ thống → **Cài đặt...** → nhập thông tin camera → **Kiểm tra kết nối** → **Lưu**.
-
-> Windows SmartScreen có thể cảnh báo vì file chưa được ký số. Chọn **More info → Run anyway** nếu bạn tin tưởng nguồn tải.
-
-### Chuẩn bị camera
-
-Camera cần bật RTSP: trong app Ezviz vào **Cài đặt thiết bị → Tính năng nâng cao → Địa chỉ Platform/RTSP**, bật RTSP và đặt mật khẩu cho RTSP. App dựng địa chỉ theo dạng:
-
-```
-rtsp://<user>:<mật khẩu>@<IP camera>:554/h264/<channel>/<sub|main>/av_stream
-```
-
-Camera và máy tính phải cùng mạng LAN. Nên đặt IP tĩnh (hoặc gán IP cố định trong router) cho camera để địa chỉ không đổi.
-
-## Sử dụng
-
-| Thao tác | Cách làm |
+| | |
 |---|---|
-| Di chuyển / đổi cỡ cửa sổ | Kéo cửa sổ / kéo góc dưới-phải |
-| Ghi hình thủ công | Rê chuột vào cửa sổ, bấm nút REC trên góc trên-phải, bấm lần nữa để dừng. Khi đang ghi nút REC và `REC mm:ss` luôn hiện |
-| Tắt/bật tiếng | Icon loa trên cửa sổ (khi đang tắt tiếng icon luôn hiện, màu đỏ) |
-| Thông tin phiên bản | Icon `i` góc dưới-trái (hiện khi rê chuột) |
-| Bật/tắt ghi tự động | Menu khay hệ thống → **Tự động ghi khi có chuyển động** |
-| Đổi cấu hình | Menu khay → **Cài đặt...** |
-| Ẩn / hiện / thoát | Menu khay hệ thống |
+| Xem | Cửa sổ nổi không viền, kéo thả, đổi cỡ. Tự nối lại khi mất hình. Nút chỉ hiện khi rê chuột |
+| Ghi tay | Nút REC, bản nét, chia đoạn 5 phút. Không bao giờ bị tự xoá |
+| Tự ghi | Khi có chuyển động, ba mức nhạy. Bản tự ghi cũ nhất bị **xoá vĩnh viễn** khi thư mục vượt 20 GB, chỉnh hoặc tắt được |
+| An toàn | Hỏi thử camera như người lạ sẽ hỏi, nhận ra mật khẩu yếu, xoá dữ liệu trên máy |
 
-Các nút điều khiển chỉ hiện khi chuột ở trong cửa sổ. Chấm tròn góc trên-trái cho biết trạng thái kết nối (xanh: đang xem, vàng: đang kết nối, đỏ: mất tín hiệu). Khi đang ghi tự động, cửa sổ có **viền cam** và huy hiệu `AUTO REC mm:ss` ở góc dưới-trái; khi ghi tay thì `REC` đỏ ở góc trên-phải. Hai chế độ chạy được cùng lúc.
+<img src="docs/images/cua-so.png" width="380" alt="Cửa sổ khi rê chuột"> <img src="docs/images/an-toan.png" width="380" alt="Trang An toàn chỉ ra hai điều cần sửa">
 
-## Tự động ghi khi có chuyển động
+## Cài đặt
 
-App lấy mẫu khung hình đang xem (~2 khung/giây), so với "nền" để phát hiện chuyển động. Khi có chuyển động ở vài lần lấy mẫu liên tiếp, app bắt đầu một phiên ghi riêng, và ghi thêm `post_roll_s` giây sau chuyển động cuối rồi dừng.
+1. Cài [VLC](https://www.videolan.org/vlc/) bản 64-bit. Ứng dụng dùng VLC để giải mã hình.
+2. Bật RTSP cho camera và đổi mật khẩu mặc định, theo [docs/INSTALL.md](docs/INSTALL.md#chuẩn-bị-camera).
+3. Tải `EzvizFloatCam.exe` ở [Releases](../../releases) (bản ghi **Pre-release** là bản chưa thử kỹ), để vào thư mục cố định, bấm đúp để mở.
+4. Nhập IP và mật khẩu camera, bấm **Kiểm tra kết nối**, rồi **Lưu**.
+5. Mở lại **Cài đặt > An toàn**, bấm **Hỏi thử camera**.
 
-- **Độc lập với REC thủ công**: ghi tự động dùng một recorder riêng (phiên libVLC riêng, thư mục riêng đuôi `_TuDong`). Bật/tắt cái này không ảnh hưởng cái kia, file không bao giờ ghi đè nhau.
-- **Chống báo nhầm**: cần chuyển động ở nhiều lần lấy mẫu liên tiếp; việc camera tự đổi sáng toàn khung hoặc chuyển chế độ IR ngày/đêm không bị tính là chuyển động.
-- **Khi lỗi** (đầy ổ đĩa, mất luồng): huy hiệu đổi thành `AUTO REC LỖI` khoảng 15 giây, app nghỉ 60 giây rồi mới thử lại, không hiện hộp thoại làm phiền.
-- **Độ nhạy**: chỉnh trong Cài đặt (`Thấp` / `Vừa` / `Cao`). Nếu báo nhầm nhiều thì giảm độ nhạy hoặc khoanh vùng theo dõi; nếu bỏ sót thì tăng.
-- **Vùng theo dõi (ROI)**: đặt `roi` trong `config.json`, ví dụ chỉ theo dõi nửa phải khung hình quanh cửa: `"roi": [0.5, 0.0, 1.0, 1.0]` (tỉ lệ 0–1: trái, trên, phải, dưới).
+Icon ở khay hệ thống dùng để ẩn hiện, mở Cài đặt và thoát.
 
-## Thư mục ghi hình
+**Windows cảnh báo, cập nhật từ bản cũ, không có hình: [docs/INSTALL.md](docs/INSTALL.md).**
 
-Mặc định lưu ở `%USERPROFILE%\Videos\EzvizFloatCam` (đổi trong Cài đặt). Mỗi lần ghi là một thư mục đặt tên theo ngày giờ (giờ địa phương) và loại ghi:
+## Gỡ và xoá dữ liệu
 
-```
-Videos\EzvizFloatCam\
-├─ 2026-11-22_14-30-05_TuDong\      ← ghi TỰ ĐỘNG khi có chuyển động
-│   ├─ 14-30-05.mkv                 ← mỗi đoạn tối đa 5 phút, đặt tên theo giờ bắt đầu
-│   ├─ 14-35-05.mkv
-│   ├─ thong-tin.txt                ← ghi chú dễ đọc: bắt đầu/kết thúc, thời lượng, dung lượng, trạng thái
-│   └─ session.json                 ← dữ liệu máy đọc (khôi phục sau crash), không cần quan tâm
-└─ 2026-11-22_16-02-11_ThuCong\     ← ghi THỦ CÔNG (nút REC), được bảo vệ khỏi tự xoá
-```
+1. **Tắt RTSP trên camera**, ở đúng chỗ đã bật.
+2. **Cài đặt > An toàn > Xoá dữ liệu trên máy**: xoá mật khẩu, cài đặt và mục khởi động cùng Windows.
+3. Xoá video đã ghi, file `EzvizFloatCam.exe`, và VLC nếu không dùng việc khác.
 
-Thư mục kiểu cũ vẫn được nhận ra: `emergency_<id>` coi là ghi thủ công (được bảo vệ), `emergency_motion_<id>` coi là ghi tự động.
+**Từng bước, gỡ tay khi ứng dụng không mở được, gỡ bản cũ, cách kiểm tra đã sạch: [docs/UNINSTALL.md](docs/UNINSTALL.md).**
 
-## Tự xoá bản ghi cũ
+## Build
 
-Trong **Cài đặt...** đặt "Dung lượng tối đa thư mục ghi hình" (mặc định 20 GB, bật sẵn). Mỗi 60 giây, sau mỗi lần ghi tự động kết thúc và khi khởi động app, app cộng dung lượng các thư mục ghi hình. Nếu vượt ngưỡng thì **xoá dần bản ghi TỰ ĐỘNG cũ nhất** cho tới khi còn khoảng 90% ngưỡng.
+Cần Python 3.12.
 
-- **Ghi thủ công không bao giờ bị tự xoá**, nhưng vẫn tính vào dung lượng. Nếu riêng ghi thủ công đã vượt ngưỡng, app chỉ cảnh báo ở console và không xoá thêm gì.
-- Không bao giờ xoá phiên đang ghi, phiên chưa kết thúc, hay thư mục không có `session.json` hợp lệ.
-- Thư mục/file lạ bạn để chung trong thư mục ghi hình không bị tính và không bị đụng tới. Chỉ xoá đúng file app tạo (`.mkv`, `session.json`, `thong-tin.txt`); nếu thư mục phiên còn file lạ thì thư mục được giữ lại.
-- **Xoá là xoá vĩnh viễn** (không qua Thùng rác). Muốn giữ một bản ghi tự động: chép/di chuyển nó ra ngoài thư mục ghi hình, hoặc đặt `"protected": true` trong `session.json` của nó.
-
-## Cấu hình (`config.json`)
-
-File nằm ở `%APPDATA%\EzvizFloatCam\config.json`, tự tạo ở lần chạy đầu từ `config/default_config.json`. Nên chỉnh qua **Cài đặt...**; sửa tay chỉ cần khi muốn dùng các khoá không có trên giao diện (đóng app trước khi sửa). Các mục `motion` và `retention` là tuỳ chọn — thiếu thì dùng giá trị mặc định.
-
-| Khoá | Mặc định | Ý nghĩa |
-|---|---|---|
-| `rtsp.ip` / `port` / `username` / `password` | `192.168.1.100` / `554` / `admin` / rỗng | Thông tin kết nối camera |
-| `rtsp.stream_type` | `sub` | Luồng để xem: `sub` (nhẹ) hoặc `main` (nét) |
-| `rtsp.channel` | `ch1` | Kênh camera |
-| `window.width` / `height` | `320` / `200` | Kích thước cửa sổ |
-| `window.pos_x` / `pos_y` | `null` | Vị trí (tự lưu khi di chuyển) |
-| `window.opacity` / `corner_radius` | `0.95` / `16` | Độ trong suốt / độ bo góc |
-| `autostart` | `false` | Khởi động cùng Windows |
-| `audio.muted` | `false` | Tắt tiếng |
-| `recording.save_dir` | rỗng | Thư mục lưu; rỗng = `Videos\EzvizFloatCam` |
-| `motion.enabled` | `true` | Bật/tắt ghi tự động |
-| `motion.sensitivity` | `medium` | `low` / `medium` / `high` |
-| `motion.post_roll_s` | `15` | Ghi thêm sau chuyển động cuối, 5–300 giây |
-| `motion.stream_type` | `main` | Luồng để ghi tự động: `main` (nét) hoặc `sub` (nhẹ hơn, dùng khi camera giới hạn số kết nối cùng lúc) |
-| `motion.roi` | `null` | `null` = cả khung; hoặc `[x0, y0, x1, y1]` tỉ lệ 0–1 |
-| `retention.enabled` | `true` | Bật/tắt tự xoá bản ghi tự động cũ |
-| `retention.max_gb` | `20` | Ngưỡng dung lượng thư mục ghi hình, 1–5000 GB |
-
-## Giới hạn đã biết
-
-- Ghi tự động bắt đầu **sau** khi phát hiện chuyển động, nên vài giây đầu của sự kiện có thể không có trong file (chưa có pre-roll).
-- Người đứng yên rất lâu sẽ bị "nền" hấp thụ dần, ghi tự động sẽ dừng sau `post_roll_s`.
-- Ban đêm / thiếu sáng thì nhiễu hình tăng, phát hiện chuyển động kém ổn định hơn.
-- Ghi tay và ghi tự động cùng chạy sẽ mở thêm một kết nối RTSP tới camera; nếu camera rớt kết nối thì đặt `motion.stream_type` là `sub`.
-- Xoá tự động là vĩnh viễn (xem mục trên).
-- Chỉ hỗ trợ chính thức Windows 10/11. Một phần code có fallback để dev/test trên Linux/macOS nhưng không phải môi trường được hỗ trợ.
-
-## Phát triển
-
-### Chạy từ mã nguồn
-
-Cần [Python 3.10+](https://www.python.org/downloads/) và VLC desktop. Với [uv](https://docs.astral.sh/uv/):
-
-```powershell
-git clone https://github.com/tuananh511/ezviz-float-cam.git
-cd ezviz-float-cam
-uv venv
-uv pip install -r requirements-dev.txt
-cd src
-uv run main.py
+```sh
+pip install --require-hashes -r requirements-lock.txt
+python src/main.py                      # chạy từ mã nguồn, cần VLC
+python -m pytest -q
+python tools/sim/render.py sim-out      # chạy giao diện với camera giả, chụp ảnh
+python tools/build.py                   # trên Windows: ra dist/EzvizFloatCam.exe
 ```
 
-Hoặc dùng `venv` + `pip` như bình thường (`python -m venv venv`, `venv\Scripts\activate`, `pip install -r requirements-dev.txt`, `python src\main.py`).
+Test và mô phỏng không cần VLC hay camera.
 
-### Chạy test
+## Phát triển tiếp
 
-```powershell
-uv run pytest
-```
+Bắt đầu từ [AGENTS.md](AGENTS.md): dùng được cho cả người mới lẫn AI ở phiên làm việc khác.
 
-Test dùng `pytest` (`pytest.ini`: `testpaths = tests`), phần VLC được giả lập bằng stub trong `tests/conftest.py`, nên không cần camera hay VLC thật để chạy.
+| Tài liệu | Trả lời câu hỏi |
+|---|---|
+| [PROGRESS.md](PROGRESS.md) | Đang ở đâu, còn gì chưa kiểm chứng, làm gì tiếp |
+| [SECURITY.md](SECURITY.md) | Ứng dụng hoạt động ra sao, chuyện xấu nào có thể xảy ra, xử lý thế nào |
+| [docs/INSTALL.md](docs/INSTALL.md) | Chuẩn bị camera, cài, cập nhật, xử lý khi không có hình |
+| [docs/UNINSTALL.md](docs/UNINSTALL.md) | Gỡ sạch từng bước, gỡ tay, gỡ bản cũ |
+| [docs/RECORDING.md](docs/RECORDING.md) | Ghi ở đâu, khi nào tự ghi, khi nào tự xoá |
+| [docs/CONFIG.md](docs/CONFIG.md) | Từng khoá trong `config.json` |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Mã chia thế nào và vì sao |
+| [docs/TESTING_WINDOWS.md](docs/TESTING_WINDOWS.md) | Các bước thử trên máy thật |
+| [docs/RELEASING.md](docs/RELEASING.md) | Phát hành tự động khi push lên `main` |
 
-### Build file .exe
+## Giấy phép
 
-```powershell
-.\build_exe.bat
-```
-
-Script dùng `.venv\` nếu có, và build bằng PyInstaller (onefile, không hiện console) ra `dist\EzvizFloatCam.exe`. Nếu bạn có sẵn file `ezvizfloatcam.spec` (file này bị `.gitignore`) thì script build theo spec đó. Máy chạy file exe vẫn cần cài VLC.
-
-### Phát hành bản mới
-
-1. Sửa `APP_VERSION` trong `src/version.py`, chạy `uv run pytest`, commit.
-2. Tạo tag `vX.Y.Z` và push cả commit lẫn tag.
-3. `.\build_exe.bat`, chạy thử `dist\EzvizFloatCam.exe`.
-4. Trên GitHub: **Releases → Draft a new release**, chọn tag, đính kèm `EzvizFloatCam.exe`, dán ghi chú phát hành.
-
-## Kiến trúc
-
-```
-src/
-  main.py                 entry point; chạy khôi phục phiên dở dang lúc khởi động
-  glass_window.py         cửa sổ nổi, điều khiển hiện khi rê chuột, icon REC/mute/about, huy hiệu AUTO REC
-  stream_widget.py        render video RTSP qua libVLC (memory callback); cấp khung hình cho phát hiện chuyển động
-  tray.py                 icon khay hệ thống và menu
-  settings_dialog.py      dialog cấu hình 3 tab + kiểm tra kết nối
-  ui_widgets.py           công tắc gạt (ToggleSwitch) và thanh chọn (SegmentedControl) tự vẽ bằng QPainter
-  config_loader.py        đọc/ghi config.json theo user
-  autostart.py            khởi động cùng Windows (registry HKCU)
-  windows_blur.py         hiệu ứng Acrylic blur (Windows API)
-  recorder.py             EmergencyRecorder: ghi theo đoạn, dùng chung cho ghi tay (kind=manual) và ghi tự động (kind=auto)
-  motion.py               phát hiện chuyển động + chính sách bắt đầu/dừng ghi (stdlib thuần)
-  motion_controller.py    nối StreamWidget -> motion -> recorder tự động (Qt)
-  cleanup_controller.py   chạy dọn dẹp dung lượng định kỳ (Qt)
-  recording/              domain + policy ghi hình (stdlib thuần, không phụ thuộc PySide6/VLC)
-    session.py            RecordingSession/Segment, state machine STARTING→RECORDING→STOPPING→STOPPED/FAILED/DISK_FULL
-    storage.py            StoragePolicy: kiểm tra ổ đĩa trống trước mỗi đoạn
-    metadata.py           session.json: ghi nguyên tử (os.replace), validate chặt khi đọc
-    naming.py             quy ước tên thư mục/file ghi hình
-    summary.py            thong-tin.txt dễ đọc
-    recovery.py           đưa phiên dở dang (crash/mất điện) về trạng thái kết thúc, dựa trên file .mkv thực tế
-    startup.py            điểm gọi khôi phục lúc khởi động app
-    retention.py          policy: phiên nào đủ điều kiện bị dọn
-    cleanup.py            quét thư mục, lập kế hoạch và xoá bản ghi cũ vượt ngưỡng
-tests/                    pytest, ánh xạ theo từng module
-config/default_config.json
-assets/app_icon.ico
-build_exe.bat             build .exe bằng PyInstaller
-```
-
-Nguyên tắc thiết kế: các module trong `recording/` và `motion.py` là code thuần (chỉ dùng thư viện chuẩn, không PySide6/VLC) nên test được không cần giao diện; các controller Qt chỉ làm phần "dây nối".
-
-## License
-
-MIT — xem [LICENSE](LICENSE).
+[MIT](LICENSE). File `.exe` kèm Qt và PySide6 theo LGPL-3.0, python-vlc theo LGPL-2.1. VLC cài riêng, theo giấy phép của VideoLAN. Dự án không liên quan tới EZVIZ.

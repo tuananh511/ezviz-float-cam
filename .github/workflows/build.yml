@@ -1,0 +1,121 @@
+name: build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    outputs:
+      version: ${{ steps.info.outputs.version }}
+      final: ${{ steps.info.outputs.final }}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      # Action ghim theo commit: tag co the bi doi, commit thi khong.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Cai thu vien, khop ma bam moi cai
+        run: |
+          pip install --require-hashes --only-binary=:all: -r requirements-lock.txt
+      - name: Doc phien ban va ghi chu trong CHANGELOG
+        id: info
+        shell: bash
+        run: python tools/release_info.py release-notes.md | tr -d '\r' >> "$GITHUB_OUTPUT"
+      - name: Test
+        run: python -m pytest -q
+      - name: Chay giao dien voi camera gia
+        env:
+          QT_QPA_PLATFORM: windows
+        run: python tools/sim/render.py sim-out
+      - name: Build va chay thu exe
+        run: python tools/build.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: EzvizFloatCam
+          path: dist/EzvizFloatCam.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-notes
+          path: release-notes.md
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ket-qua-thu
+          path: |
+            build/selftest*
+            sim-out/
+          if-no-files-found: ignore
+
+  release:
+    # Job rieng: chi job nay duoc ghi, va no khong chay ma cua du an.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v${{ needs.build.outputs.version }}
+      FINAL: ${{ needs.build.outputs.final }}
+    steps:
+      - name: Xem can lam gi
+        id: plan
+        run: |
+          # Danh sach rong va loi mang la hai chuyen khac nhau: loi thi dung han.
+          state=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" \
+            --jq ".[] | select(.tag_name == \"$TAG\") | if .prerelease then \"trial\" else \"final\" end")
+          tags=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$TAG" --jq '.[].ref')
+          if [ -z "$state" ]; then
+            if printf '%s\n' "$tags" | grep -qxF "refs/tags/$TAG"; then
+              echo "::error::Da co tag $TAG nhung chua co release. Tang __version__, hoac xoa tag do."
+              exit 1
+            fi
+            todo=create
+          elif [ "$state" = trial ] && [ "$FINAL" = true ]; then
+            todo=promote
+          else
+            todo=none
+          fi
+          echo "todo=$todo" >> "$GITHUB_OUTPUT"
+          echo "$TAG: dang co '${state:-chua co gi}', viec can lam: $todo" | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: steps.plan.outputs.todo != 'none'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-notes
+      - if: steps.plan.outputs.todo == 'create'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: EzvizFloatCam
+          path: dist
+      - if: steps.plan.outputs.todo == 'create'
+        run: cd dist && sha256sum EzvizFloatCam.exe | tee SHA256SUMS.txt
+      - if: steps.plan.outputs.todo == 'create'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/EzvizFloatCam.exe
+      - name: Tao tag va release
+        if: steps.plan.outputs.todo == 'create'
+        run: |
+          kind=--prerelease
+          if [ "$FINAL" = true ]; then kind=--latest; fi
+          gh release create "$TAG" dist/EzvizFloatCam.exe dist/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "$TAG" --notes-file release-notes.md "$kind"
+      - name: Chuyen ban thu thanh ban chinh thuc
+        # Giu nguyen file .exe da duoc thu, khong build lai.
+        if: steps.plan.outputs.todo == 'promote'
+        run: gh release edit "$TAG" --prerelease=false --latest --notes-file release-notes.md

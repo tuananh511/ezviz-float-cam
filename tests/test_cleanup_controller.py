@@ -2,8 +2,8 @@
 
 from datetime import datetime, timedelta, timezone
 
-from cleanup_controller import RecordingCleanupController
-from recording import RecordingMetadataStore, RecordingSession, RecordingStatus
+from floatcam.app.cleanup_controller import RecordingCleanupController
+from floatcam.core.recording import RecordingMetadataStore, RecordingSession, RecordingStatus
 
 MB = 1024 * 1024
 
@@ -43,7 +43,7 @@ def test_under_threshold_keeps_everything(tmp_path):
 
 
 def test_over_threshold_deletes_oldest_and_emits_signal(tmp_path, monkeypatch):
-    import cleanup_controller as mod
+    import floatcam.app.cleanup_controller as mod
     monkeypatch.setattr(mod, "_GB", 10 * MB)       # "1 GB" = 10 MB trong test
     for n in (1, 2, 3):
         make_auto(tmp_path, n, 6)                  # 18 MB > 10 MB
@@ -58,7 +58,7 @@ def test_over_threshold_deletes_oldest_and_emits_signal(tmp_path, monkeypatch):
 
 
 def test_active_dirs_are_never_deleted(tmp_path, monkeypatch):
-    import cleanup_controller as mod
+    import floatcam.app.cleanup_controller as mod
     monkeypatch.setattr(mod, "_GB", 10 * MB)
     oldest = make_auto(tmp_path, 1, 6)
     make_auto(tmp_path, 2, 6)
@@ -68,7 +68,7 @@ def test_active_dirs_are_never_deleted(tmp_path, monkeypatch):
 
 
 def test_errors_never_propagate(tmp_path, monkeypatch):
-    import cleanup_controller as mod
+    import floatcam.app.cleanup_controller as mod
 
     def boom(*a, **k):
         raise RuntimeError("disk exploded")

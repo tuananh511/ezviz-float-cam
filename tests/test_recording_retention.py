@@ -1,20 +1,20 @@
 """
 tests/test_recording_retention.py
 
-Focused unit tests for src/recording/retention.py
+Focused unit tests for core/recording/retention.py
 (RetentionCriteria/is_eligible_for_cleanup/find_eligible_sessions) — Task
 13 of the Player/Recorder migration.
 
 This module is a plain domain model: no PySide6, no VLC, no filesystem
 I/O. These tests exercise it in isolation and do not touch
-src/recorder.py, src/main.py, or any other existing test suite.
+app/recorder.py, app/run.py, or any other existing test suite.
 """
 
 from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from recording import (
+from floatcam.core.recording import (
     RecordingSession,
     RecordingStatus,
     RetentionCriteria,
@@ -273,7 +273,7 @@ def test_retention_module_exposes_no_delete_capable_function():
     'is_eligible_for_cleanup' are checks, not actions, so they're
     excluded from the forbidden-substring scan below.
     """
-    import recording.retention as retention_module
+    import floatcam.core.recording.retention as retention_module
 
     forbidden_substrings = ("delete", "remove", "purge", "unlink", "rm_")
     allowed_names = {"is_eligible_for_cleanup", "find_eligible_sessions"}

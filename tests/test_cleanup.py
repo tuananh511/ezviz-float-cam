@@ -4,8 +4,8 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from recording import RecordingMetadataStore, RecordingSession, RecordingStatus
-from recording.cleanup import (
+from floatcam.core.recording import RecordingMetadataStore, RecordingSession, RecordingStatus
+from floatcam.core.recording.cleanup import (
     TARGET_RATIO,
     delete_session_dir,
     get_retention_config,

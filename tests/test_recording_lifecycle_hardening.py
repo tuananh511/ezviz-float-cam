@@ -3,8 +3,8 @@ tests/test_recording_lifecycle_hardening.py
 
 Task 10 of the Player/Recorder migration — "Recording Lifecycle
 Hardening". This file does NOT re-architect anything in
-src/recorder.py, src/recording/session.py, src/recording/storage.py,
-src/recording/metadata.py, or src/recording/recovery.py — it is a
+app/recorder.py, core/recording/session.py, core/recording/storage.py,
+core/recording/metadata.py, or core/recording/recovery.py — it is a
 focused audit pass that pins down (and, for one real gap found during
 the audit, regression-tests the fix for) lifecycle edge cases across
 the recorder/session/metadata/storage/recovery integration:
@@ -37,13 +37,13 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from recorder import EmergencyRecorder
-from recording import (
+from floatcam.app.recorder import EmergencyRecorder
+from floatcam.core.recording import (
     RecordingMetadataStore,
     RecordingSession,
     RecordingStatus,
 )
-from recording.startup import run_startup_recovery
+from floatcam.core.recording.startup import run_startup_recovery
 
 RTSP_CFG = {
     "ip": "192.168.1.50",

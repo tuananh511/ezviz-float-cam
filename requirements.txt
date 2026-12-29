@@ -1,2 +1,3 @@
-PySide6>=6.6.0
-python-vlc>=3.0.20000
+# Ghim đúng bản đã thử. Đổi bản thì chạy lại các lệnh kiểm tra trong AGENTS.md.
+PySide6-Essentials==6.8.3
+python-vlc==3.0.21203

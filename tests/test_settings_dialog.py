@@ -1,16 +1,13 @@
-"""tests/test_settings_dialog.py — SettingsDialog (giao diện 3 tab, giữ nguyên API cũ)."""
+"""tests/test_settings_dialog.py — SettingsDialog (giao diện 4 tab, giữ nguyên API cũ)."""
 
 import json
 from pathlib import Path
 
 import pytest
 
-from settings_dialog import SettingsDialog
+from floatcam.app.settings_dialog import SettingsDialog
 
-DEFAULT = json.loads(
-    (Path(__file__).resolve().parent.parent / "config" / "default_config.json")
-    .read_text(encoding="utf-8")
-)
+from floatcam.core.config import DEFAULTS as DEFAULT
 
 
 def cfg(**overrides):
@@ -103,7 +100,7 @@ def test_record_dir_is_shown_from_the_start_and_returned_unchanged(tmp_path):
 
 
 def test_use_default_record_dir_button(tmp_path):
-    from recorder import default_recording_dir
+    from floatcam.app.recorder import default_recording_dir
     d = make(tmp_path)
     d._use_default_record_dir()
     assert Path(d.get_recording_config()["save_dir"]) == default_recording_dir()
@@ -136,6 +133,6 @@ def test_usage_unavailable_is_handled(tmp_path):
 def test_dialog_renders_every_tab(tmp_path):
     d = make(tmp_path)
     d.show()
-    for i in range(3):
+    for i in range(4):
         d._tabs.setCurrentIndex(i)
         assert not d.grab().toImage().isNull()

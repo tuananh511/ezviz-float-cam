@@ -1,7 +1,7 @@
 """
 tests/test_recording_metadata.py
 
-Focused unit tests for src/recording/metadata.py (RecordingMetadataStore,
+Focused unit tests for core/recording/metadata.py (RecordingMetadataStore,
 MetadataError) — Task 6 of the Player/Recorder migration.
 
 Like test_recording_session.py and test_storage_policy.py, this module is
@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from recording import (
+from floatcam.core.recording import (
     MetadataError,
     RecordingMetadataStore,
     RecordingSegment,
@@ -597,15 +597,15 @@ def test_save_creates_session_directory_if_missing(tmp_path):
 
 
 def test_recording_package_imports_no_pyside6_or_vlc():
-    """Static regression guard: src/recording/ (including metadata.py)
+    """Static regression guard: core/recording/ (including metadata.py)
     must stay a plain persistence/domain layer. Mirrors the guard in
     test_recording_session.py and test_storage_policy.py."""
     import ast
     from pathlib import Path
 
-    recording_dir = Path(__file__).resolve().parent.parent / "src" / "recording"
+    recording_dir = Path(__file__).resolve().parent.parent / "src" / "floatcam" / "core" / "recording"
     py_files = sorted(recording_dir.glob("*.py"))
-    assert py_files, "expected src/recording/*.py to exist"
+    assert py_files, "expected core/recording/*.py to exist"
     assert any(f.name == "metadata.py" for f in py_files)
 
     forbidden_prefixes = ("PySide6", "vlc", "shiboken6")
@@ -646,4 +646,4 @@ def test_metadata_store_is_usable_without_qt_or_vlc_loaded(tmp_path):
     # session-wide (installed for test_recorder.py), so this only proves
     # `recording.metadata` itself doesn't reference PySide6/vlc — the
     # static AST check above is the authoritative guard for that.
-    assert "recording" in sys.modules
+    assert "floatcam.core.recording" in sys.modules

@@ -1,10 +1,10 @@
-"""tests/test_ui_widgets.py — ToggleSwitch / SegmentedControl (ui_widgets.py)."""
+"""tests/test_ui_widgets.py — ToggleSwitch / SegmentedControl (widgets.py)."""
 
 import pytest
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
 
-from ui_widgets import SegmentedControl, ToggleSwitch
+from floatcam.app.widgets import SegmentedControl, ToggleSwitch
 
 
 def test_toggle_switch_behaves_like_checkbox(qapp):

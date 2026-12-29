@@ -18,11 +18,11 @@ gw = None
 @pytest.fixture(scope="module", autouse=True)
 def _glass_window_module():
     global gw
-    import glass_window
+    import floatcam.app.glass_window as glass_window
 
     gw = glass_window
     yield
-    sys.modules.pop("glass_window", None)
+    sys.modules.pop("floatcam.app.glass_window", None)
     gw = None
 
 
@@ -92,15 +92,22 @@ def test_controls_start_hidden(win):
     assert win._controls_clickable() is False
 
 
+def wait_for_opacity(win, target):
+    """Chờ tới khi mờ dần xong, vì máy chậm có thể lâu hơn thời lượng của hiệu ứng."""
+    for _ in range(250):
+        if win._controls_opacity == pytest.approx(target, abs=0.02):
+            return
+        QTest.qWait(20)
+    raise AssertionError(f"độ mờ dừng ở {win._controls_opacity}, cần {target}")
+
+
 def test_hover_fades_controls_in_and_out(win):
     win.show()
     win._set_controls_target(1.0)
-    QTest.qWait(300)
-    assert win._controls_opacity == pytest.approx(1.0, abs=0.02)
+    wait_for_opacity(win, 1.0)
     assert win._controls_clickable() is True
     win._set_controls_target(0.0)
-    QTest.qWait(500)
-    assert win._controls_opacity == pytest.approx(0.0, abs=0.02)
+    wait_for_opacity(win, 0.0)
 
 
 def test_poll_hover_uses_cursor_position(win, monkeypatch):

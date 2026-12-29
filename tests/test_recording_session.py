@@ -1,13 +1,13 @@
 """
 tests/test_recording_session.py
 
-Focused unit tests for src/recording/session.py (RecordingSession,
+Focused unit tests for core/recording/session.py (RecordingSession,
 RecordingSegment, RecordingStatus) — Task 2 of the Player/Recorder
 migration.
 
 This module is a plain domain model: no PySide6, no VLC, no filesystem
 I/O, no EmergencyRecorder/GlassWindow. These tests exercise it in
-isolation and do not touch src/recorder.py or the existing
+isolation and do not touch app/recorder.py or the existing
 EmergencyRecorder test suite (tests/test_recorder.py) at all.
 """
 
@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from recording import (
+from floatcam.core.recording import (
     InvalidTransitionError,
     RecordingSegment,
     RecordingSession,
@@ -328,15 +328,15 @@ def test_set_total_bytes_overwrites_and_rejects_negative():
 
 
 def test_recording_package_imports_no_pyside6_or_vlc():
-    """Static regression guard: src/recording/ must stay a plain domain
+    """Static regression guard: core/recording/ must stay a plain domain
     model. If a future change adds a PySide6 or vlc import to this
     package, this test fails immediately."""
     import ast
     from pathlib import Path
 
-    recording_dir = Path(__file__).resolve().parent.parent / "src" / "recording"
+    recording_dir = Path(__file__).resolve().parent.parent / "src" / "floatcam" / "core" / "recording"
     py_files = sorted(recording_dir.glob("*.py"))
-    assert py_files, "expected src/recording/*.py to exist"
+    assert py_files, "expected core/recording/*.py to exist"
 
     forbidden_prefixes = ("PySide6", "vlc", "shiboken6")
 
@@ -373,4 +373,4 @@ def test_recording_session_is_constructible_without_qt_or_vlc_loaded():
     # session-wide (installed for test_recorder.py), so this only proves
     # `recording` itself doesn't reference PySide6/vlc — the static AST
     # check above is the authoritative guard for that.
-    assert "recording" in sys.modules
+    assert "floatcam.core.recording" in sys.modules

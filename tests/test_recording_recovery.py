@@ -1,7 +1,7 @@
 """
 tests/test_recording_recovery.py
 
-Focused unit tests for src/recording/recovery.py (recover_session,
+Focused unit tests for core/recording/recovery.py (recover_session,
 recover_all, discover_session_dirs) — Task 8 of the Player/Recorder
 migration (crash/session recovery).
 
@@ -20,7 +20,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from recording import (
+from floatcam.core.recording import (
     RecordingMetadataStore,
     RecordingSegment,
     RecordingSession,
@@ -464,7 +464,7 @@ def test_recover_all_never_deletes_any_mkv_across_multiple_sessions(tmp_path):
 
 
 def test_recovery_module_source_has_no_vlc_or_pyside_imports():
-    import recording.recovery as recovery_module
+    import floatcam.core.recording.recovery as recovery_module
 
     source_path = recovery_module.__file__
     with open(source_path, "r", encoding="utf-8") as f:
@@ -484,7 +484,7 @@ def test_recovery_module_does_not_import_vlc_or_pyside_at_runtime():
     # the source-scan test above already verifies directly. This test
     # additionally confirms recording.recovery can be used without
     # PySide6's QtCore machinery being involved at all.
-    import recording.recovery as recovery_module
+    import floatcam.core.recording.recovery as recovery_module
 
     assert not hasattr(recovery_module, "vlc")
     assert not hasattr(recovery_module, "PySide6")

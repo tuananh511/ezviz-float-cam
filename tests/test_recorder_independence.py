@@ -6,8 +6,8 @@ import re
 
 import pytest
 
-from recorder import EmergencyRecorder
-from recording import KIND_AUTO, KIND_MANUAL, RecordingMetadataStore, SUMMARY_FILENAME
+from floatcam.app.recorder import EmergencyRecorder
+from floatcam.core.recording import KIND_AUTO, KIND_MANUAL, RecordingMetadataStore, SUMMARY_FILENAME
 
 RTSP_CFG = {"ip": "192.168.1.50", "port": 554, "username": "admin",
             "password": "pw", "stream_type": "sub", "channel": "ch1"}
@@ -60,7 +60,7 @@ def test_readable_summary_file_is_written(tmp_path, wired_vlc):
 
 def test_same_second_same_kind_gets_unique_folder(tmp_path, segment_vlc, monkeypatch):
     import datetime as real_dt
-    import recorder as rec_mod
+    import floatcam.app.recorder as rec_mod
 
     fixed = real_dt.datetime(2026, 11, 22, 14, 30, 5)
 
@@ -108,7 +108,7 @@ def test_active_session_dir_only_while_recording(tmp_path, wired_vlc):
 
 
 def test_new_style_session_dirs_are_found_by_startup_recovery(tmp_path, wired_vlc):
-    from recording.recovery import discover_session_dirs
+    from floatcam.core.recording.recovery import discover_session_dirs
 
     rec = EmergencyRecorder(kind=KIND_AUTO)
     rec.start(RTSP_CFG, str(tmp_path))

@@ -1,28 +1,18 @@
-# Môi trường Python
-venv/
 .venv/
+venv/
 __pycache__/
 *.pyc
 .pytest_cache/
-
-# Build & đóng gói
 build/
 dist/
 *.spec
-installer/Output/
-
-# Config cá nhân (chứa RTSP user/pass thật) — KHÔNG commit
-config/config.json
-config/local_config.json
-
-# IDE
+sim-*/
+release-notes.md
 .vscode/
 .idea/
 
-# Ảnh debug tạm sinh ra trong lúc chẩn đoán stream_widget.py (chứa khung
-# hình thật từ camera — không nên commit vì lý do riêng tư)
-src/debug_frame.png
-src/debug_qimage.png
-dist_installer/
-
-src/debug_*.png
+# Cấu hình riêng có thể chứa thông tin camera, và mọi thứ có thể là hình thật từ nhà.
+config.json
+session.json
+*.mkv
+debug_*.png

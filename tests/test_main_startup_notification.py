@@ -4,13 +4,13 @@ tests/test_main_startup_notification.py
 Task 12 — focused tests proving that the `RecoveryReport` returned by
 `run_startup_recovery()` (Task 9/11) is surfaced to the user through the
 existing `TrayIcon` / `QSystemTrayIcon.showMessage()` notification API in
-src/main.py, without touching recovery.py/startup.py/the recovery state
+app/run.py, without touching recovery.py/startup.py/the recovery state
 machine, and without introducing any new notification mechanism.
 
 Same subprocess-harness approach as test_main_startup_recovery.py, for
 the same reasons (avoids permanently importing `main` -> `glass_window`
 -> `recorder` -> `vlc` into this test process, which would break
-test_recorder.py's `"glass_window" not in sys.modules` invariant).
+test_recorder.py's `"floatcam.app.glass_window" not in sys.modules` invariant).
 
 No real VLC binary and no real display/QApplication are used anywhere in
 this module.
@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 _SRC_DIR = Path(__file__).resolve().parent.parent / "src"
-_MAIN_PY = _SRC_DIR / "main.py"
+_MAIN_PY = _SRC_DIR / "floatcam" / "app" / "run.py"
 
 
 # ---------------------------------------------------------------------
@@ -56,7 +56,7 @@ fake_vlc.State = _State
 fake_vlc.Instance = lambda *a, **kw: types.SimpleNamespace()
 sys.modules["vlc"] = fake_vlc
 
-import main
+import floatcam.app.run as main
 
 call_order = []
 recovery_calls = []

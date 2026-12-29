@@ -3,7 +3,7 @@ tests/test_main_startup_recovery.py
 
 Task 11 — focused tests proving `run_startup_recovery()` (Task 9,
 `recording.startup`) is correctly wired into the real application startup
-in src/main.py.
+in app/run.py.
 
 Everything here runs in a fresh subprocess rather than importing `main`
 (and therefore `glass_window` -> `recorder` -> `vlc`) into this test
@@ -11,7 +11,7 @@ process. Two reasons:
 
 - `main.py` is not otherwise imported anywhere else in this suite, and
   test_recorder.py::test_recorder_functions_fully_without_any_window_or_widget_created
-  asserts `"glass_window" not in sys.modules` as an architectural
+  asserts `"floatcam.app.glass_window" not in sys.modules` as an architectural
   invariant. Importing `main` at module scope here (even once, even in a
   fixture) would permanently pollute sys.modules for the rest of the
   pytest session regardless of test execution order, since pytest
@@ -36,7 +36,7 @@ import textwrap
 from pathlib import Path
 
 _SRC_DIR = Path(__file__).resolve().parent.parent / "src"
-_MAIN_PY = _SRC_DIR / "main.py"
+_MAIN_PY = _SRC_DIR / "floatcam" / "app" / "run.py"
 
 
 # ---------------------------------------------------------------------
@@ -66,7 +66,7 @@ fake_vlc.State = _State
 fake_vlc.Instance = lambda *a, **kw: types.SimpleNamespace()
 sys.modules["vlc"] = fake_vlc
 
-import main
+import floatcam.app.run as main
 
 call_order = []
 recovery_calls = []
@@ -264,8 +264,8 @@ def test_main_source_imports_run_startup_recovery_from_recording_startup():
             for alias in node.names:
                 top_level_module_names.add(alias.name)
 
-    assert recovery_import_modules == ["recording.startup"]
-    assert "recorder" not in top_level_module_names
+    assert recovery_import_modules == ["floatcam.core.recording.startup"]
+    assert "floatcam.app.recorder" not in top_level_module_names
     assert "vlc" not in top_level_module_names
 
 
@@ -293,7 +293,7 @@ def test_main_module_does_not_import_vlc_directly():
                     names.add(alias.name)
 
         assert "vlc" not in names, names
-        assert "recording.startup" in names, names
+        assert "floatcam.core.recording.startup" in names, names
         print("OK")
         """
     )

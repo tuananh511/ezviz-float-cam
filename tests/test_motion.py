@@ -2,7 +2,7 @@
 
 import pytest
 
-from motion import (
+from floatcam.core.motion import (
     ACTION_START,
     ACTION_STOP,
     DEFAULT_MOTION_CONFIG,

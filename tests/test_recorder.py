@@ -24,8 +24,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from recorder import SEGMENT_DURATION_S, EmergencyRecorder
-from recording import (
+from floatcam.app.recorder import SEGMENT_DURATION_S, EmergencyRecorder
+from floatcam.core.recording import (
     DEFAULT_LOW_FREE_BYTES,
     DEFAULT_MIN_FREE_BYTES,
     RecordingMetadataStore,
@@ -103,7 +103,7 @@ def test_start_falls_back_to_default_recording_dir_when_save_dir_blank(
     wired_vlc, monkeypatch, tmp_path
 ):
     fake_default = tmp_path / "DefaultVideos"
-    monkeypatch.setattr("recorder.default_recording_dir", lambda: fake_default)
+    monkeypatch.setattr("floatcam.app.recorder.default_recording_dir", lambda: fake_default)
 
     rec = EmergencyRecorder()
     rec.start(RTSP_CFG, save_dir="")
@@ -161,7 +161,7 @@ def test_start_mkdir_failure_stays_safe_and_emits_recording_error(
     assert "Không tạo được thư mục lưu ghi hình" in errors[0]
     assert started == []
     # mkdir failure short-circuits before any VLC setup is attempted
-    from recorder import vlc as recorder_vlc
+    from floatcam.app.recorder import vlc as recorder_vlc
 
     recorder_vlc.Instance.assert_not_called()
 
@@ -358,7 +358,7 @@ def test_recorder_module_does_not_import_glass_window_or_qtwidgets():
     during the Player/Recorder refactor."""
     import ast
 
-    recorder_path = Path(__file__).resolve().parent.parent / "src" / "recorder.py"
+    recorder_path = Path(__file__).resolve().parent.parent / "src" / "floatcam" / "app" / "recorder.py"
     tree = ast.parse(recorder_path.read_text(encoding="utf-8"))
 
     imported_names = set()
@@ -384,7 +384,7 @@ def test_recorder_functions_fully_without_any_window_or_widget_created(
     visibility/lifecycle, matching the intended architecture (see audit:
     closeEvent() only stops the recorder on real app quit, never on
     hide/Alt+F4)."""
-    assert "glass_window" not in sys.modules, (
+    assert "floatcam.app.glass_window" not in sys.modules, (
         "glass_window must not need to be imported for the recorder to work"
     )
 
