@@ -69,10 +69,12 @@ def set_autostart(enabled: bool) -> bool:
 
     import winreg
 
+    # Tài khoản Windows mới có thể chưa có khoá Run: bật thì tạo, tắt thì khỏi làm gì.
+    open_key = winreg.CreateKeyEx if enabled else winreg.OpenKey
     try:
-        key = winreg.OpenKey(
-            winreg.HKEY_CURRENT_USER, _RUN_KEY_PATH, 0, winreg.KEY_SET_VALUE
-        )
+        key = open_key(winreg.HKEY_CURRENT_USER, _RUN_KEY_PATH, 0, winreg.KEY_SET_VALUE)
+    except FileNotFoundError:
+        return not enabled
     except OSError:
         return False
 

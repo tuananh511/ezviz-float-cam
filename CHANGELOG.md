@@ -19,6 +19,7 @@ Sắp xếp lại repo, làm rõ chuyện bảo mật. Cách dùng hằng ngày 
 ### Sửa lỗi
 
 - Mật khẩu camera có `/`, `#` hay `%` trước đây không kết nối được.
+- Bật khởi động cùng Windows không có tác dụng trên tài khoản Windows chưa từng có mục khởi động nào.
 - Máy chưa có VLC thì hiện lời giải thích và nút tải, thay vì hộp báo lỗi khó hiểu.
 - `config.json` hỏng hoặc thiếu khoá không còn làm ứng dụng không mở được.
 

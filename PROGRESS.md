@@ -16,6 +16,7 @@ Cập nhật: 2026-12-29. Phiên bản: 0.12.0. Nền tảng: Windows 10 và 11,
 | Hỏi thử camera phân biệt đúng: không khoá, khoá kiểu Digest, khoá kiểu Basic | Máy chủ RTSP thật (MediaMTX 1.9.3), **không phải camera Ezviz** |
 | Địa chỉ có mật khẩu chứa ký tự đặc biệt đăng nhập được | ffmpeg với MediaMTX. Với VLC thì mới đọc mã nguồn 3.0.20: nó giải mã phần trăm và bỏ mật khẩu khỏi yêu cầu gửi đi |
 | Build ra `.exe` 37 MB, tự kiểm tra đạt, máy không có VLC thì báo rõ | Wine 9, **không phải Windows thật** |
+| Test, mô phỏng giao diện, build `.exe`, mã hoá mật khẩu bằng DPAPI thật | GitHub Actions trên Windows Server 2025, lần chạy đầu ngày 2026-12-29. Lần đó hỏng ở bước khởi động cùng Windows vì khoá `Run` chưa có, đã sửa |
 | Luật tự phát hành: tạo mới, để yên, chuyển thành chính thức, dừng khi mất mạng hay sai CHANGELOG | Chạy đúng đoạn lệnh trong workflow với `gh` **giả**, và `tests/test_release_info.py` |
 | Các lời hứa về an toàn: một file duy nhất tự mở kết nối, không cổng, không quét, không in mật khẩu | `tests/test_security.py`. Do chính tác giả viết, **không phải kiểm định độc lập** |
 
@@ -27,7 +28,7 @@ Cập nhật: 2026-12-29. Phiên bản: 0.12.0. Nền tảng: Windows 10 và 11,
 - [ ] Mật khẩu EZVIZ cho phép dài bao nhiêu, dùng ký tự gì.
 - [ ] Tên mục tiếng Việt trong app EZVIZ. Tài liệu đang dịch từ bản tiếng Anh.
 - [ ] Cập nhật từ 0.10.0 trên máy đang dùng: giữ cài đặt, mã hoá mật khẩu bằng DPAPI thật.
-- [ ] GitHub Actions chưa chạy lần nào, kể cả bước tự tạo release và chứng nhận nguồn gốc.
+- [ ] Bước tự tạo release và chứng nhận nguồn gốc trên GitHub.
 - [ ] Phần mềm diệt virus phản ứng thế nào với `.exe` chưa ký.
 - [ ] Màn hình tỉ lệ 125%, 150%.
 
