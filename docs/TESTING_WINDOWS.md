@@ -35,9 +35,10 @@ Cần một camera Ezviz thật. **Đừng chụp ảnh có hình trong nhà đ�
 1. Bật ở **Cài đặt > Kết nối**. Mở một cửa sổ khác phóng to: camera phải nằm khuất phía sau.
 2. Đang gõ chữ thì cho người đi qua camera: cửa sổ nổi lên, chữ vẫn vào đúng chỗ đang gõ.
 3. Chờ 15 giây yên: cửa sổ tự xuống. Để chuột trên cửa sổ thì nó phải chờ tới khi chuột rời đi.
-4. Ẩn cửa sổ ở khay rồi cho người đi qua: không được tự hiện ra.
-5. Thu nhỏ cửa sổ rồi cho người đi qua: phải hiện lại.
-6. Thử khi đang xem video toàn màn hình, và khi có hai màn hình.
+4. Kéo góc đổi cỡ cho tới khi quá 15 giây, thả ra rồi bấm sang cửa sổ khác: phải ở lại thêm 15 giây.
+5. Ẩn cửa sổ ở khay rồi cho người đi qua: không được tự hiện ra.
+6. Thu nhỏ cửa sổ rồi cho người đi qua: phải hiện lại.
+7. Thử khi đang xem video toàn màn hình, và khi có hai màn hình.
 
 ## Gỡ
 

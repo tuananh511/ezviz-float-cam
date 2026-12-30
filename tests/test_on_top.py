@@ -115,15 +115,46 @@ def test_rises_with_motion_and_sinks_after(setup):
     assert calls == ["raise_on_top", "send_to_back"]
 
 
-def test_waits_until_the_user_is_done(setup):
+@pytest.fixture
+def clock(monkeypatch):
+    clock = Clock()
+    monkeypatch.setattr(on_top_module.time, "monotonic", clock)
+    return clock
+
+
+def test_time_starts_over_after_the_user_is_done(setup, clock):
     window, motion, _config, on_top, calls = setup
     motion.presence_changed.emit(True)
     window.busy = True
-    motion.presence_changed.emit(False)
-    assert calls == ["raise_on_top"] and on_top._retry.isActive()
+    motion.presence_changed.emit(False)  # hết giờ giữa lúc đang đổi cỡ
+    clock.advance(60)
+    on_top._retry.timeout.emit()
     window.busy = False
+    clock.advance(14)
+    on_top._retry.timeout.emit()
+    assert calls == ["raise_on_top"] and on_top._retry.isActive()
+    clock.advance(2)
     on_top._retry.timeout.emit()
     assert calls == ["raise_on_top", "send_to_back"] and not on_top._retry.isActive()
+
+
+def test_resizing_a_quiet_window_keeps_it_up_for_a_while(setup, clock):
+    _window, _motion, _config, on_top, calls = setup
+    on_top.used()
+    clock.advance(14)
+    on_top._retry.timeout.emit()
+    assert calls == ["raise_on_top"]
+    clock.advance(2)
+    on_top._retry.timeout.emit()
+    assert calls == ["raise_on_top", "send_to_back"]
+
+
+def test_using_the_window_changes_nothing_in_always_mode(setup):
+    _window, _motion, config, on_top, calls = setup
+    config["window"]["on_top"] = "always"
+    on_top.apply()
+    on_top.used()
+    assert calls == [] and not on_top._retry.isActive()
 
 
 def test_new_motion_cancels_the_pending_drop(setup):

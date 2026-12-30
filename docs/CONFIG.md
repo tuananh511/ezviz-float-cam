@@ -12,7 +12,7 @@ File `%APPDATA%\EzvizFloatCam\config.json`. Nên chỉnh trong **Cài đặt**. 
 | `window.width`, `height`, `pos_x`, `pos_y` | `320`, `200`, tự chọn | Tự lưu khi kéo hoặc đổi cỡ |
 | `window.opacity`, `corner_radius` | `0.95`, `16` | Độ đục của nền, độ bo góc |
 | `window.on_top` | `always` | `always`: luôn ở trên. `motion`: chỉ nổi lên khi có chuyển động |
-| `window.on_top_hold_s` | `15` | Ở lại trên cùng bao lâu sau chuyển động cuối, từ 3 đến 300 giây. Chỉ dùng khi `on_top` là `motion` |
+| `window.on_top_hold_s` | `15` | Ở lại trên cùng bao lâu sau chuyển động cuối hoặc lần dùng cửa sổ cuối, từ 3 đến 300 giây. Chỉ dùng khi `on_top` là `motion` |
 | `autostart` | `false` | Chỉ để tham khảo. Trạng thái thật nằm trong registry |
 | `audio.muted` | `false` | Tắt tiếng |
 | `recording.save_dir` | rỗng | Thư mục ghi hình. Rỗng là `Videos\EzvizFloatCam` |

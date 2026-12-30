@@ -59,7 +59,7 @@ Xem, ghi tay và tự ghi là **ba phiên VLC riêng**, nên hỏng cái này kh
 - **Dừng VLC xong mới đọc kích thước file**, vì VLC còn ghi nốt khi dừng.
 - **Xoá dữ liệu đặt `forget_settings`** để lúc thoát cửa sổ không ghi lại `config.json`.
 - **Chế độ nổi theo chuyển động không dùng cờ "luôn ở trên" của Qt**: bật tắt cờ đó là dựng lại cửa sổ, sẽ nháy và cướp bàn phím. Nó gọi thẳng Windows qua `win/zorder.py`.
-- **Không hạ cửa sổ khi người dùng đang dùng nó** (`in_use`), và không tự hiện cửa sổ mà họ đã ẩn ở khay.
+- **Không hạ cửa sổ khi người dùng đang dùng nó** (`in_use`), kéo hay bấm xong thì đếm lại từ đầu, và không tự hiện cửa sổ mà họ đã ẩn ở khay.
 - **Đếm chuyển động cho việc nổi lên tách khỏi việc ghi**: ghi lỗi hay tắt tự ghi thì vẫn phải nổi lên được.
 - **Trang An toàn đo lại chiều cao ở vòng sự kiện sau.** Đo ngay thì Qt chưa tính dòng mới và chữ bị cắt.
 - **Hiệu ứng kính mờ của Windows không tôn trọng bo góc**, đã thử và bỏ.

@@ -206,7 +206,9 @@ class GlassWindow(QWidget):
     def in_use(self) -> bool:
         """Người dùng đang thao tác với cửa sổ này hoặc một hộp thoại của nó."""
         return (
-            self._controls_target > 0
+            self._resizing
+            or self._drag_pos is not None
+            or self._controls_target > 0
             or (self.isVisible() and self.isActiveWindow())
             or QApplication.activeModalWidget() is not None
         )
@@ -651,6 +653,7 @@ class GlassWindow(QWidget):
     def handle_mouse_press(self, event):
         if event.button() != Qt.LeftButton:
             return
+        self.on_top.used()
         pos = event.position().toPoint()
         # icon hành động có ưu tiên cao nhất — bấm trúng icon thì KHÔNG bắt
         # đầu kéo-thả cửa sổ (2 icon nằm ở vùng góc trên-phải, không chồng
@@ -704,6 +707,7 @@ class GlassWindow(QWidget):
         self._resize_start_geo = None
         self._resize_start_mouse = None
         if was_active:
+            self.on_top.used()
             self._had_saved_size = True
             self._save_geometry_to_config()
 

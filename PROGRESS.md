@@ -1,10 +1,10 @@
 # Tiến độ
 
-Cập nhật: 2026-12-30. Phiên bản: 0.13.0. Nền tảng: Windows 10 và 11, 64-bit.
+Cập nhật: 2026-12-30. Phiên bản: 0.13.1. Nền tảng: Windows 10 và 11, 64-bit.
 
 ## Tình trạng một câu
 
-0.12.0 đã phát hành chính thức. 0.13.0 thêm chế độ chỉ nổi lên khi có chuyển động, qua test tự động. **Bước tiếp theo là thử chế độ này trên Windows với camera thật** theo `docs/TESTING_WINDOWS.md`, rồi mới đổi `bản thử` thành ngày trong `CHANGELOG.md`.
+0.12.0 đã phát hành chính thức. 0.13 thêm chế độ chỉ nổi lên khi có chuyển động, qua test tự động. **Bước tiếp theo là thử chế độ này trên Windows với camera thật** theo `docs/TESTING_WINDOWS.md`. 0.13.1 là bản sửa nhanh, phát hành thẳng.
 
 ## Đã kiểm chứng
 

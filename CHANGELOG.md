@@ -2,6 +2,12 @@
 
 Phiên bản theo [SemVer](https://semver.org/lang/vi/).
 
+## 0.13.1 - 2026-12-30
+
+### Sửa lỗi
+
+- Ở chế độ chỉ nổi lên khi có chuyển động, đổi cỡ hay kéo khung xong thì khung tụt xuống ngay nếu đã hết giờ. Giờ đếm lại từ đầu sau lần rê, bấm hay kéo cuối cùng.
+
 ## 0.13.0 - bản thử
 
 ### Mới
