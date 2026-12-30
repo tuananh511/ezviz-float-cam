@@ -1,4 +1,4 @@
-"""Cửa sổ nổi: không viền, luôn ở trên, bo góc, khoá tỉ lệ theo camera.
+"""Cửa sổ nổi: không viền, bo góc, khoá tỉ lệ theo camera.
 
 Video phủ kín cửa sổ. Một lớp phủ trong suốt nằm trên cùng để nhận chuột (kéo, đổi cỡ,
 bấm nút) và vẽ trạng thái.
@@ -7,7 +7,7 @@ bấm nút) và vẽ trạng thái.
 import time
 
 from PySide6.QtWidgets import (
-    QWidget, QMessageBox, QDialog, QVBoxLayout, QLabel, QPushButton,
+    QApplication, QWidget, QMessageBox, QDialog, QVBoxLayout, QLabel, QPushButton,
 )
 from PySide6.QtCore import Qt, QPoint, QRect, QTimer, QVariantAnimation, QEasingCurve
 from PySide6.QtGui import (
@@ -15,13 +15,14 @@ from PySide6.QtGui import (
     QFontMetrics, QLinearGradient,
 )
 
+from floatcam.app.on_top import OnTop
 from floatcam.app.stream_widget import StreamWidget
 from floatcam.app.recorder import EmergencyRecorder
 from floatcam.core.recording import KIND_AUTO
 from floatcam.core.motion import get_motion_config
 from floatcam.app.motion_controller import MotionRecordingController
 from floatcam.app.cleanup_controller import RecordingCleanupController
-from floatcam.core.config import save_config
+from floatcam.core.config import ON_TOP_ALWAYS, ON_TOP_MOTION, save_config
 from floatcam import APP_NAME, LICENSE_NAME, REPO_URL, __version__
 
 MIN_WIDTH = 200
@@ -107,7 +108,7 @@ class GlassWindow(QWidget):
         self.setAttribute(Qt.WA_TranslucentBackground, True)
         self.setWindowFlags(
             Qt.FramelessWindowHint
-            | Qt.WindowStaysOnTopHint
+            | Qt.WindowStaysOnTopHint  # OnTop.apply() bỏ đi nếu người dùng chọn vậy
             | Qt.Window
         )
 
@@ -146,6 +147,7 @@ class GlassWindow(QWidget):
         )
         self.motion.state_changed.connect(self.overlay.update)
         self.motion.start()
+        self.on_top = OnTop(self, self.motion, lambda: self.config)
 
         # Tự xoá bản ghi TỰ ĐỘNG cũ khi thư mục ghi hình vượt ngưỡng (Cài đặt).
         # Phiên đang ghi (cả tay lẫn tự động) luôn được loại khỏi việc xoá.
@@ -191,6 +193,28 @@ class GlassWindow(QWidget):
         self._hover_timer = QTimer(self)
         self._hover_timer.timeout.connect(self._poll_hover)
         self._hover_timer.start(HOVER_POLL_MS)
+        self.on_top.apply()
+
+    # ---------- nằm trên cửa sổ khác ----------
+
+    def set_on_top_only_on_motion(self, only: bool):
+        """Đổi nhanh từ menu khay, lưu vào config."""
+        self.config.setdefault("window", {})["on_top"] = ON_TOP_MOTION if only else ON_TOP_ALWAYS
+        save_config(self.config)
+        self.on_top.apply()
+
+    def in_use(self) -> bool:
+        """Người dùng đang thao tác với cửa sổ này hoặc một hộp thoại của nó."""
+        return (
+            self._controls_target > 0
+            or (self.isVisible() and self.isActiveWindow())
+            or QApplication.activeModalWidget() is not None
+        )
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self._update_mask()
+        self.on_top.shown()
 
     # ---------- điều khiển hiện khi rê chuột ----------
 
@@ -570,8 +594,8 @@ class GlassWindow(QWidget):
         layout.addWidget(version_label)
 
         desc_label = QLabel(
-            "Cửa sổ nổi hiển thị camera Ezviz qua RTSP — nhẹ, luôn nổi trên "
-            "cùng, giao diện kính mờ."
+            "Cửa sổ nhỏ hiển thị camera Ezviz qua RTSP, nổi trên các cửa sổ khác, "
+            "tự ghi hình khi có chuyển động."
         )
         desc_label.setWordWrap(True)
         layout.addWidget(desc_label)

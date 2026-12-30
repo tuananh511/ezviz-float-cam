@@ -1,6 +1,6 @@
 # EzvizFloatCam
 
-Cửa sổ nhỏ luôn nổi trên màn hình Windows để vừa làm việc vừa trông camera Ezviz, tự ghi hình khi có chuyển động.
+Cửa sổ nhỏ nổi trên màn hình Windows để vừa làm việc vừa trông camera Ezviz, tự ghi hình khi có chuyển động.
 
 *A small always-on-top Windows viewer for Ezviz cameras over RTSP, with manual and motion-triggered recording. Vietnamese UI, no account, no cloud.*
 
@@ -8,7 +8,7 @@ Cửa sổ nhỏ luôn nổi trên màn hình Windows để vừa làm việc v�
 
 > Ảnh dựng bằng đúng mã của ứng dụng, cảnh là hình vẽ. Trên Windows, phông chữ là Segoe UI.
 
-**Trạng thái: 0.12.0** Đã qua test tự động. Xem [PROGRESS.md](PROGRESS.md).
+Điều đã và chưa kiểm chứng: [PROGRESS.md](PROGRESS.md).
 
 ## Đọc trước khi dùng
 
@@ -26,6 +26,7 @@ Cửa sổ nhỏ luôn nổi trên màn hình Windows để vừa làm việc v�
 | | |
 |---|---|
 | Xem | Cửa sổ nổi không viền, kéo thả, đổi cỡ. Tự nối lại khi mất hình. Nút chỉ hiện khi rê chuột |
+| Nổi trên cửa sổ khác | Luôn luôn, hoặc chỉ khi có chuyển động |
 | Ghi tay | Nút REC, bản nét, chia đoạn 5 phút. Không bao giờ bị tự xoá |
 | Tự ghi | Khi có chuyển động, ba mức nhạy. Bản tự ghi cũ nhất bị **xoá vĩnh viễn** khi thư mục vượt 20 GB, chỉnh hoặc tắt được |
 | An toàn | Hỏi thử camera như người lạ sẽ hỏi, nhận ra mật khẩu yếu, xoá dữ liệu trên máy |

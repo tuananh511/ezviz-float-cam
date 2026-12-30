@@ -37,7 +37,7 @@ from floatcam.app.settings_dialog import SettingsDialog  # noqa: E402
 from floatcam.app.tray import TrayIcon  # noqa: E402
 from floatcam.core import config as cfg  # noqa: E402
 from floatcam.core.rtsp import build_rtsp_url  # noqa: E402
-from floatcam.win import autostart, dpapi  # noqa: E402
+from floatcam.win import autostart, dpapi, zorder  # noqa: E402
 
 # Chạy trên máy đang dùng thật thì không được đụng tới mục khởi động của người dùng.
 _run_key = {"on": True}
@@ -100,6 +100,21 @@ def draw_scene(visitor: float | None) -> bytes:
         p.drawPie(QRectF(x + 9, 82, 40, 40), 0, 180 * 16)
     p.end()
     return bytes(img.constBits())
+
+
+moves: list[str] = []  # thứ tự lên xuống, ghi lại trên mọi hệ điều hành
+for _name in ("raise_on_top", "send_to_back"):
+    setattr(zorder, _name, lambda hwnd, n=_name, real=getattr(zorder, _name): (
+        moves.append(n), real(hwnd))[1])
+
+
+def really_on_top(w: QWidget) -> bool:
+    """Hỏi Windows. Nơi khác thì tin vào lần gọi cuối."""
+    if sys.platform != "win32" or QApplication.platformName() != "windows":
+        return bool(moves) and moves[-1] == "raise_on_top"
+    import ctypes
+
+    return bool(ctypes.windll.user32.GetWindowLongW(ctypes.c_void_p(int(w.winId())), -20) & 0x8)
 
 
 class Sim:
@@ -256,6 +271,44 @@ def run(out: Path) -> int:
     sim.check("phiên ghi kết thúc đúng", all(
         json.loads(p.read_text(encoding="utf-8"))["status"].lower() == "stopped"
         for p in videos.rglob("session.json")))
+
+    # --- chỉ nổi lên khi có chuyển động ---
+    sim.check("mặc định luôn ở trên", window.windowFlags() & Qt.WindowType.WindowStaysOnTopHint)
+
+    def follow_motion(d: SettingsDialog):
+        d.on_top_check.setChecked(True)
+        d._tabs.setCurrentIndex(2)
+        d.motion_check.setChecked(False)  # tắt tự ghi thì vẫn phải nổi lên được
+        click(d.save_btn)
+
+    with_dialog(tray, follow_motion)
+    config["window"]["on_top_hold_s"] = 3
+    window.on_top.apply()
+    other = QWidget()  # một cửa sổ làm việc khác, đang được dùng
+    other.setGeometry(0, 0, 900, 500)
+    other.show()
+    other.activateWindow()
+    QTest.qWait(300)
+    window._controls_target = 0.0
+    sim.check("đổi xong vẫn thấy cửa sổ, và thành cửa sổ thường", window.isVisible()
+              and not window.windowFlags() & Qt.WindowType.WindowStaysOnTopHint)
+    sim.until("có hình lại", lambda: stream.get_connection_state() == "connected")
+    QTest.qWait(3000)
+    sim.check("yên thì chưa nổi lên", not really_on_top(window))
+    moving["on"] = True
+    sim.until("có chuyển động thì nổi lên", lambda: really_on_top(window), 15)
+    sim.check("không cướp bàn phím", not window.isActiveWindow())
+    sim.check("đã tắt tự ghi thì không ghi", not window.motion.is_recording())
+    moving["on"] = False
+    sim.until("hết chuyển động thì xuống dưới", lambda: not really_on_top(window), 20)
+    sim.check("lên một lần, xuống một lần", moves == ["raise_on_top", "send_to_back"])
+    tray._refresh_status()
+    sim.check("menu khay khớp với Cài đặt", tray.action_on_top.isChecked())
+    tray.action_on_top.setChecked(False)
+    sim.check("đổi lại ở menu khay", window.windowFlags() & Qt.WindowType.WindowStaysOnTopHint
+              and config["window"]["on_top"] == "always" and window.isVisible())
+    other.close()
+    sim.until("có hình như cũ", lambda: stream.get_connection_state() == "connected")
 
     # --- mất mạng ---
     fake_vlc.scene.online = False

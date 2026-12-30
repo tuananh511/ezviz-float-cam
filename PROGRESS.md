@@ -1,10 +1,10 @@
 # Tiến độ
 
-Cập nhật: 2026-12-29. Phiên bản: 0.12.0. Nền tảng: Windows 10 và 11, 64-bit.
+Cập nhật: 2026-12-30. Phiên bản: 0.13.0. Nền tảng: Windows 10 và 11, 64-bit.
 
 ## Tình trạng một câu
 
-Đã sắp xếp lại repo, mã hoá mật khẩu và thêm trang An toàn, qua test tự động. **Bước tiếp theo bắt buộc là thử trên Windows với camera thật** theo `docs/TESTING_WINDOWS.md`, rồi mới đổi `bản thử` thành ngày trong `CHANGELOG.md`.
+0.12.0 đã phát hành chính thức. 0.13.0 thêm chế độ chỉ nổi lên khi có chuyển động, qua test tự động. **Bước tiếp theo là thử chế độ này trên Windows với camera thật** theo `docs/TESTING_WINDOWS.md`, rồi mới đổi `bản thử` thành ngày trong `CHANGELOG.md`.
 
 ## Đã kiểm chứng
 
@@ -18,6 +18,8 @@ Cập nhật: 2026-12-29. Phiên bản: 0.12.0. Nền tảng: Windows 10 và 11,
 | Build ra `.exe` 37 MB, tự kiểm tra đạt, máy không có VLC thì báo rõ | Wine 9, **không phải Windows thật** |
 | Test, mô phỏng giao diện, build `.exe`, mã hoá mật khẩu bằng DPAPI thật | GitHub Actions trên Windows Server 2025, lần chạy đầu ngày 2026-12-29. Lần đó hỏng ở bước khởi động cùng Windows vì khoá `Run` chưa có, đã sửa |
 | Luật tự phát hành: tạo mới, để yên, chuyển thành chính thức, dừng khi mất mạng hay sai CHANGELOG | Chạy đúng đoạn lệnh trong workflow với `gh` **giả**, và `tests/test_release_info.py` |
+| Tự tạo release dạng Pre-release | GitHub, v0.12.0: tag đúng commit, SHA-256 khớp |
+| Nổi lên khi có chuyển động, không cướp bàn phím, tự xuống, chờ khi đang dùng, tắt tự ghi vẫn chạy | `tests/test_on_top.py` và `tools/sim/render.py`, với cửa sổ Windows thật trong Wine 9, **không phải Windows thật** |
 | Các lời hứa về an toàn: một file duy nhất tự mở kết nối, không cổng, không quét, không in mật khẩu | `tests/test_security.py`. Do chính tác giả viết, **không phải kiểm định độc lập** |
 
 ## Chưa kiểm chứng
@@ -28,7 +30,7 @@ Cập nhật: 2026-12-29. Phiên bản: 0.12.0. Nền tảng: Windows 10 và 11,
 - [ ] Mật khẩu EZVIZ cho phép dài bao nhiêu, dùng ký tự gì.
 - [ ] Tên mục tiếng Việt trong app EZVIZ. Tài liệu đang dịch từ bản tiếng Anh.
 - [ ] Cập nhật từ 0.10.0 trên máy đang dùng: giữ cài đặt, mã hoá mật khẩu bằng DPAPI thật.
-- [ ] Bước tự tạo release và chứng nhận nguồn gốc trên GitHub.
+- [ ] Chế độ nổi theo chuyển động trên Windows thật: khi đang gõ, khi xem toàn màn hình, khi có hai màn hình.
 - [ ] Phần mềm diệt virus phản ứng thế nào với `.exe` chưa ký.
 - [ ] Màn hình tỉ lệ 125%, 150%.
 
@@ -60,6 +62,8 @@ Cập nhật: 2026-12-29. Phiên bản: 0.12.0. Nền tảng: Windows 10 và 11,
 | Mã hoá không được thì bỏ mật khẩu | Hỏi lại một lần phiền ít hơn là để lộ |
 | Để `password` rỗng trong file thay vì bỏ khoá | Bản 0.10 đòi phải có khoá này, nhờ vậy quay lại bản cũ vẫn mở được |
 | Giữ tên `EzvizFloatCam`, thư mục cấu hình và khoá Run | Người đang dùng chỉ cần chép đè `.exe` |
+| Hết chuyển động thì xuống dưới cùng, không phải chỉ thôi ghim | Chỉ thôi ghim thì cửa sổ vẫn che việc đang làm cho tới khi bấm vào cửa sổ khác |
+| Mặc định vẫn là luôn ở trên | Người đang dùng cập nhật lên không thấy gì khác |
 | Push lên `main` là tự phát hành, mặc định là bản thử | Bớt việc tay. Nhãn Pre-release giữ cho người dùng không nhận nhầm bản chưa ai thử với camera |
 | Chuyển bản thử thành chính thức thì giữ nguyên `.exe` | Phải đúng là file đã được thử |
 | Không tự cài như Todo Kit | Đang là một file chạy được ở đâu cũng được, không có lịch nào phải trỏ tới |

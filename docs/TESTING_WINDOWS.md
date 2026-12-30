@@ -30,6 +30,15 @@ Cần một camera Ezviz thật. **Đừng chụp ảnh có hình trong nhà đ�
 5. Đang ghi thì tắt ứng dụng bằng Task Manager, mở lại: có thông báo khôi phục.
 6. Thử ở tỉ lệ màn hình 125% và 150%, xem trang An toàn có bị cắt chữ không.
 
+## Chỉ nổi lên khi có chuyển động
+
+1. Bật ở **Cài đặt > Kết nối**. Mở một cửa sổ khác phóng to: camera phải nằm khuất phía sau.
+2. Đang gõ chữ thì cho người đi qua camera: cửa sổ nổi lên, chữ vẫn vào đúng chỗ đang gõ.
+3. Chờ 15 giây yên: cửa sổ tự xuống. Để chuột trên cửa sổ thì nó phải chờ tới khi chuột rời đi.
+4. Ẩn cửa sổ ở khay rồi cho người đi qua: không được tự hiện ra.
+5. Thu nhỏ cửa sổ rồi cho người đi qua: phải hiện lại.
+6. Thử khi đang xem video toàn màn hình, và khi có hai màn hình.
+
 ## Gỡ
 
 1. Bật khởi động cùng Windows, rồi làm đúng từng bước trong [UNINSTALL.md](UNINSTALL.md). Thông báo sau khi xoá phải chỉ đúng thư mục video.

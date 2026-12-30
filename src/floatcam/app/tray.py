@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QSystemTrayIcon, QMenu, QApplication, QDialog, QMe
 from PySide6.QtGui import QIcon, QPixmap, QPainter, QColor, QAction
 from PySide6.QtCore import Qt, QTimer
 
-from floatcam.core.config import delete_config, save_config
+from floatcam.core.config import ON_TOP_MOTION, delete_config, get_on_top, save_config
 from floatcam.core.rtsp import build_rtsp_url
 from floatcam.core.motion import get_motion_config
 from floatcam.core.recording import resolve_recording_base_dir
@@ -61,6 +61,12 @@ class TrayIcon(QSystemTrayIcon):
         self.action_motion.toggled.connect(self._toggle_motion)
         self.menu.addAction(self.action_motion)
 
+        self.action_on_top = QAction("Chỉ nổi lên trên khi có chuyển động", self.menu)
+        self.action_on_top.setCheckable(True)
+        self.action_on_top.setChecked(self._on_top_only_on_motion())
+        self.action_on_top.toggled.connect(self._toggle_on_top)
+        self.menu.addAction(self.action_on_top)
+
         self.menu.addSeparator()
 
         # Sprint 4: mở dialog nhập IP/user/pass thật.
@@ -107,6 +113,12 @@ class TrayIcon(QSystemTrayIcon):
     def _toggle_motion(self, checked: bool):
         self.window.set_motion_enabled(checked)
 
+    def _toggle_on_top(self, checked: bool):
+        self.window.set_on_top_only_on_motion(checked)
+
+    def _on_top_only_on_motion(self) -> bool:
+        return get_on_top(self.window.config)[0] == ON_TOP_MOTION
+
     def open_settings(self):
         dialog = SettingsDialog(self.window.config, parent=self.window)
         result = dialog.exec()
@@ -138,10 +150,13 @@ class TrayIcon(QSystemTrayIcon):
                 dialog.get_motion_config()
             )
 
+            self.window.config.setdefault("window", {})["on_top"] = dialog.get_on_top_mode()
+
             save_config(self.window.config)
             new_url = build_rtsp_url(new_rtsp)
             self.window.apply_new_rtsp(new_url)
             self.window.apply_motion_config()
+            self.window.on_top.apply()
             self.window.apply_retention_config()
             self._refresh_status()
 
@@ -196,3 +211,7 @@ class TrayIcon(QSystemTrayIcon):
             self.action_motion.blockSignals(True)
             self.action_motion.setChecked(motion_enabled)
             self.action_motion.blockSignals(False)
+        if self.action_on_top.isChecked() != self._on_top_only_on_motion():
+            self.action_on_top.blockSignals(True)
+            self.action_on_top.setChecked(self._on_top_only_on_motion())
+            self.action_on_top.blockSignals(False)

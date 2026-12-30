@@ -2,6 +2,12 @@
 
 Phiên bản theo [SemVer](https://semver.org/lang/vi/).
 
+## 0.13.0 - bản thử
+
+### Mới
+
+- **Chỉ nổi lên trên khi có chuyển động**, bật ở Cài đặt > Kết nối hoặc menu của icon khay. Lúc yên, cửa sổ nằm dưới các cửa sổ khác. Có chuyển động thì nổi lên mà không cướp bàn phím, rồi xuống lại sau 15 giây yên. Mặc định vẫn là luôn ở trên. Dùng được cả khi tắt tự ghi.
+
 ## 0.12.0 - 2026-12-29
 
 Sắp xếp lại repo, làm rõ chuyện bảo mật. Cách dùng hằng ngày không đổi.

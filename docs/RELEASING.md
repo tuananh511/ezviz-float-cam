@@ -14,7 +14,7 @@
 
 2. **Thử** `EzvizFloatCam.exe` tải từ release đó, theo [TESTING_WINDOWS.md](TESTING_WINDOWS.md). Có lỗi thì sửa rồi quay lại bước 1 với số phiên bản mới.
 
-3. **Bản chính thức.** Đổi chữ `bản thử` thành ngày, sửa những câu "chưa thử" trong `CHANGELOG.md` và `README.md` cho đúng, rồi push:
+3. **Bản chính thức.** Đổi chữ `bản thử` thành ngày rồi push:
 
    ```
    ## 0.12.1 - 2027-01-05

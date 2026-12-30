@@ -33,6 +33,8 @@ DEFAULTS = {
         "pos_y": None,
         "opacity": 0.95,
         "corner_radius": 16,
+        "on_top": "always",
+        "on_top_hold_s": 15,
     },
     "autostart": False,
     "audio": {"muted": False},
@@ -46,6 +48,9 @@ DEFAULTS = {
     },
     "retention": {"enabled": True, "max_gb": 20},
 }
+
+ON_TOP_ALWAYS = "always"
+ON_TOP_MOTION = "motion"  # chỉ nổi lên khi có chuyển động
 
 SECRET = "password_dpapi"  # tên khoá trên đĩa
 
@@ -85,6 +90,17 @@ def load_config() -> dict:
     if not path.exists():
         save_config(config)
     return config
+
+
+def get_on_top(config: dict) -> tuple[str, int]:
+    """(chế độ nổi, số giây ở lại trên cùng sau chuyển động cuối), đã sửa giá trị lạ."""
+    window = config.get("window", {})
+    mode = ON_TOP_MOTION if window.get("on_top") == ON_TOP_MOTION else ON_TOP_ALWAYS
+    try:
+        hold_s = int(window.get("on_top_hold_s", 15))
+    except (TypeError, ValueError):
+        hold_s = 15
+    return mode, max(3, min(300, hold_s))
 
 
 def password_lost(config: dict) -> bool:

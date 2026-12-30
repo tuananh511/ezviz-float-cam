@@ -52,6 +52,7 @@ def frame_to_gray_bytes(image: QImage, width: int = DETECT_WIDTH, height: int = 
 
 class MotionRecordingController(QObject):
     state_changed = Signal()
+    presence_changed = Signal(bool)  # chỉ phát khi đang watch(), không liên quan tới ghi hình
 
     def __init__(self, stream_widget, recorder, get_config, parent=None, clock=time.monotonic):
         super().__init__(parent)
@@ -63,6 +64,10 @@ class MotionRecordingController(QObject):
         self._cfg = get_motion_config(self._get_config())
         self._detector = MotionDetector.from_config(self._cfg)
         self._policy = MotionRecordingPolicy(post_roll_s=self._cfg["post_roll_s"])
+        # Cùng luật với ghi hình (vài lần liên tiếp mới tính), nhưng đếm riêng: tắt tự
+        # ghi hay ghi bị lỗi thì cửa sổ vẫn nổi lên được.
+        self._watching = False
+        self._presence = MotionRecordingPolicy()
         self._suspended_until = 0.0
         self.last_error: str | None = None
         self.last_error_at = 0.0
@@ -97,6 +102,11 @@ class MotionRecordingController(QObject):
             self._stop_recording()
         self.state_changed.emit()
 
+    def watch(self, on: bool, hold_s: float = 15):
+        """Báo có người hay không qua presence_changed, kể cả khi đang tắt tự ghi."""
+        self._watching = on
+        self._presence = MotionRecordingPolicy(post_roll_s=hold_s)
+
     # ---------- trạng thái cho UI ----------
 
     def is_recording(self) -> bool:
@@ -122,9 +132,23 @@ class MotionRecordingController(QObject):
         self.state_changed.emit()
 
     def _tick(self):
-        if not self._cfg["enabled"]:
+        if not self._cfg["enabled"] and not self._watching:
             return
         now = self._clock()
+        frame = self._stream.latest_frame()
+        motion = False
+        if frame is not None and not frame.isNull():
+            gray = frame_to_gray_bytes(frame)
+            motion = self._detector.process(gray, DETECT_WIDTH, DETECT_HEIGHT).motion
+
+        if self._watching:
+            change = self._presence.update(motion, now)
+            if change is not None:
+                self.presence_changed.emit(change == ACTION_START)
+        if self._cfg["enabled"]:
+            self._update_recording(motion, now)
+
+    def _update_recording(self, motion: bool, now: float):
         if now < self._suspended_until:
             return
 
@@ -134,12 +158,6 @@ class MotionRecordingController(QObject):
         if self._policy.recording and not self._recorder.is_recording():
             self._fail("phiên ghi đã dừng do lỗi (đầy đĩa hoặc mất luồng)", now)
             return
-
-        frame = self._stream.latest_frame()
-        motion = False
-        if frame is not None and not frame.isNull():
-            gray = frame_to_gray_bytes(frame)
-            motion = self._detector.process(gray, DETECT_WIDTH, DETECT_HEIGHT).motion
 
         action = self._policy.update(motion, now)
         if action == ACTION_START:

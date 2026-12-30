@@ -26,10 +26,11 @@ Xem, ghi tay và tự ghi là **ba phiên VLC riêng**, nên hỏng cái này kh
 | `app/stream_widget.py` | Hiển thị hình, tự nối lại | Qt, VLC |
 | `app/recorder.py` | Ghi một luồng ra nhiều đoạn | Qt, VLC |
 | `app/glass_window.py` | Cửa sổ nổi, nút, huy hiệu | Qt |
+| `app/on_top.py` | Lúc nào cửa sổ lên trên, lúc nào xuống dưới | Qt |
 | `app/tray.py` | Icon khay, áp dụng cài đặt, xoá dữ liệu | Qt |
 | `app/settings_dialog.py`, `page_safety.py`, `widgets.py` | Cài đặt | Qt, VLC |
 | `app/motion_controller.py`, `cleanup_controller.py` | Nối phần `core` vào đồng hồ của Qt | Qt |
-| `win/dpapi.py`, `win/autostart.py` | Mã hoá, khởi động cùng Windows | Windows |
+| `win/dpapi.py`, `win/autostart.py`, `win/zorder.py` | Mã hoá, khởi động cùng Windows, thứ tự cửa sổ | Windows |
 
 | Ngoài `src` | |
 |---|---|
@@ -57,6 +58,9 @@ Xem, ghi tay và tự ghi là **ba phiên VLC riêng**, nên hỏng cái này kh
 - **Giữ tham chiếu tới callback ctypes** trong `StreamWidget`, nếu không Python dọn mất và VLC gọi vào vùng nhớ trống.
 - **Dừng VLC xong mới đọc kích thước file**, vì VLC còn ghi nốt khi dừng.
 - **Xoá dữ liệu đặt `forget_settings`** để lúc thoát cửa sổ không ghi lại `config.json`.
+- **Chế độ nổi theo chuyển động không dùng cờ "luôn ở trên" của Qt**: bật tắt cờ đó là dựng lại cửa sổ, sẽ nháy và cướp bàn phím. Nó gọi thẳng Windows qua `win/zorder.py`.
+- **Không hạ cửa sổ khi người dùng đang dùng nó** (`in_use`), và không tự hiện cửa sổ mà họ đã ẩn ở khay.
+- **Đếm chuyển động cho việc nổi lên tách khỏi việc ghi**: ghi lỗi hay tắt tự ghi thì vẫn phải nổi lên được.
 - **Trang An toàn đo lại chiều cao ở vòng sự kiện sau.** Đo ngay thì Qt chưa tính dòng mới và chữ bị cắt.
 - **Hiệu ứng kính mờ của Windows không tôn trọng bo góc**, đã thử và bỏ.
 - `core/` không được import Qt hay VLC. Có test kiểm tra phần `recording/`.

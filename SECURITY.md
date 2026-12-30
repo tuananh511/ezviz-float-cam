@@ -24,7 +24,7 @@ EzvizFloatCam là công cụ cá nhân, viết phần lớn bằng AI ("vibe cod
 | **Tải nhầm `EzvizFloatCam.exe` giả**, hoặc bản thật bị chèn mã | Nặng nhất: một file `.exe` làm được mọi thứ tài khoản Windows của bạn làm được | Chỉ tải ở trang Releases của repo này. Lỡ chạy thì coi như máy nhiễm mã độc |
 | **Ai đó dùng chung máy**, hoặc mang ổ cứng đi | Xem được video đã ghi, vì file `.mkv` không mã hoá. Không đọc được mật khẩu nếu không vào được tài khoản Windows của bạn | Đặt mật khẩu Windows, bật BitLocker nếu có |
 | **Thư mục Videos được đồng bộ** lên OneDrive hay Dropbox | Video trong nhà nằm trên mạng | Chọn thư mục khác. Trang An toàn có nhắc nếu thư mục bạn chọn nằm trong vùng đồng bộ |
-| **Chia sẻ màn hình** khi họp | Cửa sổ camera nổi lên trên, cả phòng họp nhìn thấy nhà bạn | Ẩn cửa sổ ở icon khay trước khi chia sẻ, hoặc chỉ chia sẻ một cửa sổ |
+| **Chia sẻ màn hình** khi họp | Cửa sổ camera nổi lên trên, cả phòng họp nhìn thấy nhà bạn | Ẩn cửa sổ ở icon khay trước khi chia sẻ, hoặc chỉ chia sẻ một cửa sổ. Chế độ chỉ nổi lên khi có chuyển động **không** thay được việc này: nó có thể bật lên giữa buổi họp |
 | **Ứng dụng không ghi được** đúng lúc cần | Mất bằng chứng. Tự ghi còn bắt đầu chậm vài giây và có thể bỏ sót | Đừng dùng nó làm hệ thống an ninh duy nhất. Giữ thẻ nhớ trong camera |
 | **Bản tự ghi bị tự xoá** | Mất vĩnh viễn, không qua Thùng rác | Chép bản cần giữ ra chỗ khác, hoặc tắt tự xoá |
 

@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import QDir, QTimer, Qt
 
+from floatcam.core.config import ON_TOP_ALWAYS, ON_TOP_MOTION, get_on_top
 from floatcam.core.rtsp import build_rtsp_url
 from floatcam.core.motion import (
     POST_ROLL_MAX_S, POST_ROLL_MIN_S, get_motion_config,
@@ -168,6 +169,9 @@ class SettingsDialog(QDialog):
         )
         self.stream_combo.setCurrentData(rtsp_cfg.get("stream_type", "sub"))
 
+        self.on_top_check = ToggleSwitch()
+        self.on_top_check.setChecked(get_on_top(config)[0] == ON_TOP_MOTION)
+
         self.channel_edit = QLineEdit(rtsp_cfg.get("channel", "ch1"))
         self.channel_edit.setPlaceholderText("vd: ch1")
         self.channel_edit.setAlignment(Qt.AlignRight)
@@ -207,6 +211,9 @@ class SettingsDialog(QDialog):
         pc.addWidget(_make_card([
             _make_row("Chất lượng luồng xem", "Nhẹ (sub) được khuyến nghị — ít tốn CPU",
                       self.stream_combo),
+            _make_row("Chỉ nổi lên trên khi có chuyển động",
+                      "Tắt: luôn ở trên. Bật: lúc yên nằm dưới các cửa sổ khác",
+                      self.on_top_check),
             _make_row("Kênh (nâng cao)", "Thường không cần đổi", self.channel_edit),
             _make_row("Khởi động cùng Windows", "", self.autostart_check),
         ]))
@@ -408,6 +415,9 @@ class SettingsDialog(QDialog):
     def get_rtsp_config(self) -> dict:
         """Gọi sau khi exec() trả về Accepted để lấy config rtsp mới."""
         return self._current_rtsp_dict()
+
+    def get_on_top_mode(self) -> str:
+        return ON_TOP_MOTION if self.on_top_check.isChecked() else ON_TOP_ALWAYS
 
     def is_autostart_checked(self) -> bool:
         """Gọi sau khi exec() trả về Accepted để biết checkbox 'Khởi động
